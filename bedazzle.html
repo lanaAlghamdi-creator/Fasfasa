@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fasfasa | Bedazzle</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Fasfasa</h1>
+  <p class="status">currentlyᯓ★ bedazzling an iPod</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="bedazzle.html" aria-current="page">Bedazzle</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<main class="play">
+  <section class="controls">
+    <h2>Start</h2>
+    <button id="start-btn">Click me!</button>
+
+    <h2>Sounds</h2>
+    <audio controls src="audio/tik.mp3">Your browser does not support audio.</audio>
+  </section>
+
+  <section class="game">
+    <h2>bedazzle.exe</h2>
+    <div class="mat" id="mat">
+      <img id="phone" src="images/phone.png" srcset="images/phone.png 1x, images/phone-2x.png 2x" width="300" height="503" alt="My silver iPod Classic waiting to be bedazzled :3">
+    </div>
+    <div class="slots">
+      <button id="wax-btn">wax</button>
+      <button class="gem-btn" data-color="pink">hot pink</button>
+      <button class="gem-btn" data-color="blue">blue</button>
+      <button class="gem-btn" data-color="lime">lime</button>
+      <button class="gem-btn" data-color="yellow">yellow</button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <h2>Gem stats</h2>
+    <p>Gems: <span id="gem-count">0</span></p>
+    <p>Pen: <span id="pen-status">no wax</span></p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 cybrdocs · <a href="about.html#credits">credits</a></p>
+  <p class="small">best viewed at 1024 x 768</p>
+</footer>
+</body>
+</html>

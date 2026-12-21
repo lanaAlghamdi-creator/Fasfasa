@@ -1,0 +1,464 @@
+@font-face {
+  font-family: "Audiowide";
+  src: url("fonts/Audiowide-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --violet: #4a3cb5;
+  --periwinkle: #7a6ff0;
+  --lavender: #b8b0ff;
+  --lilac: #e8e5ff;
+  --pink: #d66fd0;
+  --pink-light: #f4c2f0;
+  --blue: #6fa8ff;
+  --yellow: #ffe066;
+  --lime: #b8f56a;
+  --text: #3d2f99;
+}
+
+html {
+  background-color: #8f9cf0;
+  background-image:
+    repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 60px),
+    linear-gradient(160deg, #c9c2ff, #7c8ff0 45%, #5a4fd0);
+  min-height: 100%;
+}
+
+body {
+  max-width: 980px;
+  margin: 36px auto;
+  padding: 0 0 14px;
+  background-color: var(--lavender);
+  border: 3px solid var(--violet);
+  border-radius: 26px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6), 0 14px 40px rgba(40, 30, 120, 0.4);
+  color: var(--text);
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+h1, h2 {
+  font-family: "Audiowide", Verdana, sans-serif;
+  font-weight: normal;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 16px; }
+p  { font-size: 15px; }
+
+a:link    { color: var(--periwinkle); font-weight: bold; }
+a:visited { color: var(--pink); }
+a:hover   { color: #ffffff; background-color: var(--periwinkle); }
+a:active  { color: var(--violet); background-color: var(--pink-light); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+header h1 {
+  flex: 1;
+  margin: 0;
+  padding: 6px 20px;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 1px 2px var(--violet);
+  background: linear-gradient(180deg, #a69dff, var(--periwinkle));
+  border: 3px solid var(--violet);
+  border-radius: 999px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45);
+}
+
+header::after {
+  content: "";
+  width: 120px;
+  height: 34px;
+  background:
+    radial-gradient(circle at 17px 17px, #ffffff 0 3px, var(--pink) 4px 14px, var(--violet) 15px 17px, transparent 18px),
+    radial-gradient(circle at 60px 17px, #ffffff 0 3px, var(--lavender) 4px 14px, var(--violet) 15px 17px, transparent 18px),
+    radial-gradient(circle at 103px 17px, #ffffff 0 3px, var(--blue) 4px 14px, var(--violet) 15px 17px, transparent 18px);
+}
+
+.status {
+  order: 3;
+  width: 100%;
+  margin: 0;
+  padding: 6px 18px;
+  font-family: "Audiowide", Verdana, sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--violet);
+  border-radius: 999px;
+}
+
+nav {
+  margin: 0 18px;
+  padding: 12px 14px;
+  background-color: #ffffff;
+  background-image: linear-gradient(135deg, var(--violet) 0 140px, transparent 140px);
+  border: 3px solid var(--violet);
+  border-bottom: none;
+  border-radius: 18px 18px 0 0;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a:link,
+nav a:visited {
+  display: block;
+  padding: 6px 24px;
+  font-family: "Audiowide", Verdana, sans-serif;
+  font-weight: normal;
+  color: #ffffff;
+  text-decoration: none;
+  text-shadow: 0 1px 2px var(--violet);
+  background: linear-gradient(180deg, #c3bcff, var(--periwinkle) 60%, #6a5ee6);
+  border: 3px solid var(--violet);
+  border-radius: 999px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5);
+}
+
+nav a:hover {
+  background: linear-gradient(180deg, #f9d9f6, var(--pink) 60%, #c25cbc);
+}
+
+nav a:active {
+  background: var(--violet);
+}
+
+nav a[aria-current="page"] {
+  background: linear-gradient(180deg, #f9d9f6, var(--pink) 60%, #c25cbc);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin: 0 18px;
+  padding: 22px;
+  background-color: #ffffff;
+  border: 3px solid var(--violet);
+  border-top: none;
+  border-radius: 0 0 18px 18px;
+}
+
+@media (min-width: 800px) {
+  main.play  { grid-template-columns: 200px 1fr 200px; align-items: start; }
+  main.home  { grid-template-columns: 1fr 260px; align-items: start; }
+  main.about { padding-left: 120px; padding-right: 120px; }
+}
+
+section {
+  padding-bottom: 16px;
+}
+
+section::after {
+  content: "";
+  display: block;
+  height: 14px;
+  margin-top: 16px;
+  background-color: var(--periwinkle);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+section > h2 {
+  margin: 18px 0 6px;
+  color: var(--violet);
+}
+
+section > h2:first-child {
+  margin: 0 0 14px;
+  padding: 5px 34px 5px 12px;
+  color: #ffffff;
+  background-color: var(--periwinkle);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+}
+
+.game > h2:first-child,
+#how-to-play > h2:first-child { background-color: var(--pink); }
+
+.stats > h2:first-child,
+#credits > h2:first-child { background-color: var(--violet); }
+
+button {
+  padding: 6px 14px;
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--violet);
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff, var(--lilac) 60%, #d6d1ff);
+  border: 2px solid var(--violet);
+  border-radius: 999px;
+  box-shadow: inset 0 2px 0 #ffffff;
+}
+
+button:hover {
+  background: linear-gradient(180deg, #ffffff, #fbe6f9 60%, var(--pink-light));
+}
+
+button:active {
+  background: var(--lavender);
+  box-shadow: inset 0 2px 4px rgba(40, 30, 120, 0.4);
+}
+
+#start-btn,
+.play-link a:link,
+.play-link a:visited {
+  font-family: "Audiowide", Verdana, sans-serif;
+  font-weight: normal;
+  color: #ffffff;
+  text-decoration: none;
+  text-shadow: 0 1px 2px var(--violet);
+  background: linear-gradient(180deg, #f9d9f6, var(--pink) 60%, #c25cbc);
+  border: 3px solid var(--violet);
+  border-radius: 999px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5);
+}
+
+#start-btn:hover,
+.play-link a:hover {
+  background: linear-gradient(180deg, #c3bcff, var(--periwinkle) 60%, #6a5ee6);
+}
+
+#start-btn {
+  width: 100%;
+  padding: 14px 8px;
+  font-size: 15px;
+}
+
+.play-link a:link,
+.play-link a:visited {
+  display: inline-block;
+  padding: 10px 24px;
+  font-size: 15px;
+}
+
+#wax-btn {
+  background: linear-gradient(180deg, #ffffff, #fff6cc 60%, var(--yellow));
+}
+
+audio {
+  width: 100%;
+}
+
+/* AI-ASSISTED (Screenshot 1): "position: relative" makes the mat the frame
+   that the gems are placed inside, so they stay on the mat */
+.mat {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  cursor: crosshair;
+  background-color: var(--lilac);
+  background-image: repeating-linear-gradient(45deg, var(--lilac) 0 12px, #d6d1ff 12px 24px);
+  border: 3px solid var(--lavender);
+  border-radius: 16px;
+}
+
+.mat img {
+  display: block;
+  margin: 0 auto;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.gem-btn::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border: 1px solid #ffffff;
+  outline: 1px solid var(--violet);
+  transform: rotate(45deg);
+  vertical-align: 1px;
+}
+
+.gem-btn.selected {
+  color: #ffffff;
+  background: var(--violet);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/*
+  AI-ASSISTED (Screenshot 3): one variable per gem color.
+  The color button's little diamond and the gem on the mat both read
+  --gem-color, so the color is only written once and they always match.
+  Changing a color below updates the button and the gem together.
+*/
+.gem,
+.gem-btn::before { background-color: var(--gem-color); }
+
+.pink,   [data-color="pink"]   { --gem-color: #ff4fbf; }
+.blue,   [data-color="blue"]   { --gem-color: #5fd0ff; }
+.lime,   [data-color="lime"]   { --gem-color: var(--lime); }
+.yellow, [data-color="yellow"] { --gem-color: var(--yellow); }
+
+/* AI-ASSISTED (Screenshot 1): "absolute" + left/top from script.js places the
+   gem at the click spot; translate(-50%, -50%) centers it on that spot */
+.gem {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ffffff;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 1px var(--violet), inset 3px 3px 0 rgba(255, 255, 255, 0.6);
+}
+
+.stats p {
+  margin: 0 0 12px;
+  font-weight: bold;
+}
+
+#gem-count,
+#pen-status {
+  display: block;
+  margin-top: 4px;
+  padding: 8px 10px;
+  font-family: "Audiowide", Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--lilac);
+  background-color: var(--violet);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+#gem-count {
+  font-size: 28px;
+  text-align: center;
+  color: #ffffff;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.preview img {
+  display: block;
+  width: 180px;
+  margin: 0 auto;
+  padding: 6px;
+  border: 3px solid var(--lavender);
+  border-radius: 16px;
+}
+
+#about-me img {
+  float: right;
+  width: 150px;
+  margin: 0 0 10px 16px;
+  border: 3px solid var(--lavender);
+  border-radius: 50%;
+}
+
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-links a:link,
+.page-links a:visited {
+  display: inline-block;
+  padding: 3px 14px;
+  font-size: 13px;
+  color: var(--violet);
+  text-decoration: none;
+  background-color: var(--lilac);
+  border: 2px solid var(--violet);
+  border-radius: 999px;
+}
+
+.page-links a:hover {
+  color: #ffffff;
+  background-color: var(--pink);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  margin: 14px 18px 0;
+  padding: 8px 20px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #a69dff, var(--periwinkle));
+  border: 3px solid var(--violet);
+  border-radius: 999px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45);
+}
+
+footer p {
+  margin: 0;
+  font-size: 13px;
+}
+
+footer a:link,
+footer a:visited {
+  color: var(--yellow);
+}
+
+footer a:hover {
+  color: var(--violet);
+  background-color: var(--yellow);
+}
+
+footer .small {
+  font-size: 11px;
+  color: var(--lilac);
+}
+
+@media (max-width: 799px) {
+  body {
+    margin: 0;
+    border-width: 0;
+    border-radius: 0;
+  }
+
+  header::after {
+    display: none;
+  }
+
+  header h1 {
+    font-size: 20px;
+  }
+
+  nav {
+    background-image: none;
+  }
+
+  #about-me img {
+    float: none;
+    display: block;
+    margin: 0 auto 10px;
+  }
+}
